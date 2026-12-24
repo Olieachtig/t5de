@@ -64,11 +64,18 @@ jobs:
           scoop update
           scoop bucket add extras
           scoop install nsis
+          $nsisDir = Join-Path $env:USERPROFILE "scoop\apps\nsis\current"
+          $makensis = Join-Path $nsisDir "makensis.exe"
+          if (-not (Test-Path $makensis)) {
+            throw "NSIS installation failed: $makensis was not found."
+          }
+          echo $nsisDir >> $env:GITHUB_PATH
+          echo "MAKENSIS=$makensis" >> $env:GITHUB_ENV
+          & $makensis -VERSION
 
       - name: Build Installer
-        uses: joncloud/makensis-action@v4.1
-        with:
-          script-file: "./scripts/install.nsi"
+        run: |
+          & $env:MAKENSIS "/V1" "./scripts/install.nsi"
 
       - name: Upload Artifact
         uses: actions/upload-artifact@v4.6.1
