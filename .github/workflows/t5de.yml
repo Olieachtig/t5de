@@ -32,10 +32,13 @@ jobs:
           echo "APP_VERSION=${{ env.APP_VERSION }}"
 
       - name: Setup Python 2.7
-        uses: LizardByte/setup-python-action@master
+        uses: actions/setup-python@v5
         with:
-          python-version: '2.7'
-      - run: pip install -r requirements.txt
+          python-version: '2.7.18'
+          architecture: 'x64'
+
+      - name: Install Python requirements
+        run: pip install -r requirements.txt
 
       - name: Patch Installer
         run: |
