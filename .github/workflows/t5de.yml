@@ -1,6 +1,9 @@
 name: T5DE
 
-on: push
+on:
+  push:
+    branches: [ master ]
+  workflow_dispatch:
 
 jobs:
   build:
@@ -8,7 +11,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-            fetch-depth: 0
+          fetch-depth: 0
 
       - name: Get Version
         id: version
@@ -37,7 +40,7 @@ jobs:
       - name: Setup IMVU Version
         run: |
           $ENV:IMVU_VERSION = $(cat VERSION)
-          echo ("IMVU_VERSION=" + $ENV:IMVU_VERSION) >> $ENV:GITHUB_ENV
+          echo ("IMVU_VERSION=" + $ENV:IMVU_VERSION) >> $env:GITHUB_ENV
 
       - name: Setup App Version
         run: echo "APP_VERSION=${{ env.T5DE_VERSION }}-${{ env.IMVU_VERSION }}" >> $env:GITHUB_ENV
