@@ -13,29 +13,9 @@ jobs:
         with:
           fetch-depth: 0
 
-      - name: Get Version
-        id: version
-        uses: ietf-tools/semver-action@v1
-        if: github.ref_type != 'tag'
-        with:
-          token: ${{ secrets.GITHUB_TOKEN }}
-          branch: master
-          noVersionBumpBehavior: current
-          noNewCommitBehavior: current
-
-      - name: Get Semver Version
-        id: semver_version
-        uses: dhkatz/get-version-action@v3.0.0
-
       - name: Setup T5DE Version
-        if: github.ref_type != 'tag'
         run: |
-          echo "T5DE_VERSION=${{ steps.version.outputs.nextStrict }}${{ format('+{0}-{1}', github.ref_name, github.run_id) }}" >> $env:GITHUB_ENV
-
-      - name: Setup T5DE Version
-        if: github.ref_type == 'tag'
-        run: |
-          echo "T5DE_VERSION=${{ steps.semver_version.outputs.version-without-v }}" >> $env:GITHUB_ENV
+          echo "T5DE_VERSION=1.2.9" >> $env:GITHUB_ENV
 
       - name: Setup IMVU Version
         run: |
@@ -79,11 +59,3 @@ jobs:
         with:
           name: T5DE-${{ env.APP_VERSION }}.exe
           path: T5DE-${{ env.APP_VERSION }}.exe
-
-      - name: Upload Release
-        uses: softprops/action-gh-release@v2
-        if: github.ref_type == 'tag'
-        with:
-          files: T5DE-${{ env.APP_VERSION }}.exe
-        env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
